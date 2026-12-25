@@ -3,10 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>我的網站</title>
+  <title>你認識 prh 嗎？</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>哈囉，這是我的網站</h1>
-  <p>第一個網頁成功了！</p>
+
+  <main class="panel">
+
+    <!-- ★ 改這裡：主頁最上面的文字 -->
+    <header class="panel-head">
+      <p>請點選所有包含</p>
+      <h1>prh</h1>
+      <p>的圖片，全部看完才能離開。</p>
+    </header>
+
+    <!-- ★ 改這裡：六個項目的名稱（<span> 裡面的字） -->
+    <nav class="grid">
+
+      <!-- 第 1 格 -->
+      <a class="tile" href="about.html" data-item="about">
+        <img src="images/about.svg" alt="">
+        <span>關於我</span>
+      </a>
+
+      <!-- 第 2 格 -->
+      <a class="tile" href="likes.html" data-item="likes">
+        <img src="images/likes.svg" alt="">
+        <span>喜歡的事</span>
+      </a>
+
+      <!-- 第 3 格 -->
+      <a class="tile" href="works.html" data-item="works">
+        <img src="images/works.svg" alt="">
+        <span>我的作品</span>
+      </a>
+
+      <!-- 第 4 格 -->
+      <a class="tile" href="food.html" data-item="food">
+        <img src="images/food.svg" alt="">
+        <span>愛吃的</span>
+      </a>
+
+      <!-- 第 5 格 -->
+      <a class="tile" href="places.html" data-item="places">
+        <img src="images/places.svg" alt="">
+        <span>去過的地方</span>
+      </a>
+
+      <!-- 第 6 格 -->
+      <a class="tile" href="dislikes.html" data-item="dislikes">
+        <img src="images/dislikes.svg" alt="">
+        <span>討厭的事</span>
+      </a>
+
+    </nav>
+
+    <footer class="panel-foot">
+      <p id="progress">已看 0 / 6</p>
+      <button id="verify" type="button" disabled>驗證</button>
+    </footer>
+
+  </main>
+
+  <!-- 全部看完後跳出的視窗 -->
+  <dialog id="gate">
+
+    <form id="ask">
+      <h2>最後一題</h2>
+      <!-- ★ 改這裡：題目 -->
+      <label for="answer">你剛剛認識的人叫什麼名字？</label>
+      <input id="answer" type="text" autocomplete="off">
+      <p id="message" role="status"></p>
+      <button type="submit">送出</button>
+    </form>
+
+    <div id="bye" hidden>
+      <h2>驗證成功</h2>
+      <!-- ★ 改這裡：答對後的道別 -->
+      <p>你確實認識我了，可以離開了。掰掰！</p>
+      <button id="again" type="button">捨不得走，再看一次</button>
+    </div>
+
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>
