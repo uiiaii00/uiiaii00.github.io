@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>温室</title>
+<meta name="claude:search" content="A foggy, dreamlike personal introduction website in Traditional Chinese. Visitors find a glowing orb in a narrow misty alley with rusted pipes and hanging bleached hair, enter a night marsh of white flowers, then drag five retro low-poly objects (a tooth with braces, a cassette player, a spinning tomato, a tabby cat, an eye in a water drop) into blank glowing silhouettes to open interactive pages. Dreamcore, weirdcore, film grain, PS1 style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Noto+Sans+TC:wght@300&family=Noto+Serif+TC:wght@400;600;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 1. 入口：濃霧裡的窄巷 -->
+<main class="view on" id="hall">
+  <div class="stage" id="hallStage">
+    <img class="bg" src="images/gate.jpg" alt="">
+    <div class="fog"></div>
+    <button class="portal" id="portal" aria-labelledby="enterText"><span class="flare"></span><span class="orb"></span></button>
+    <svg class="mark" viewBox="0 0 1200 700" aria-hidden="true"><rect x="505" y="196" width="190" height="308"/><path id="leash"/></svg>
+    <button class="zoom" id="zoom" aria-labelledby="enterText"><span class="near"></span><span class="orb"></span><b>?</b><b>?</b><b>?</b></button>
+  </div>
+  <p class="wordart" id="enterText" data-c="enterHint"></p>
+</main>
+
+<!-- 2. 草地：五個空的輪廓＋右邊物品欄 -->
+<main class="view" id="meadow">
+  <div class="stage" id="meadowStage"><img class="bg" src="images/meadow.jpg" alt=""><div class="fog"></div></div>
+  <header class="logo"><h1 data-c="name"></h1><p data-c="subtitle"></p></header>
+  <div id="slots"></div>
+  <p class="hint" id="hint" role="status"></p>
+  <aside class="chrome" id="bag" aria-label="物品欄"><div class="glass" id="bagIn"></div></aside>
+</main>
+
+<!-- 3. 五個物件頁面（文字在 content.js） -->
+<main class="view page" id="about" style="--bg:url(images/ink.jpg)">
+  <article class="oval"></article>
+  <div class="play">
+    <div class="smile" id="smile"><img src="images/smile.webp" alt="戴著牙套的一排牙齒"></div>
+    <button class="pill" id="recolor">全部換顏色</button>
+    <img class="stick" src="images/tooth.webp" alt="" style="--x:-15%;--y:58%;--w:34%">
+    <img class="stick" src="images/flower.webp" alt="" style="--x:64%;--y:62%;--w:36%">
+    <img class="stick" src="images/glass.webp" alt="" style="--x:91%;--y:3%;--w:8%">
+    <img class="stick" src="images/glass.webp" alt="" style="--x:40%;--y:66%;--w:10%">
+  </div>
+</main>
+
+<main class="view page" id="music" style="--bg:url(images/water.jpg)">
+  <canvas id="pond" aria-hidden="true"></canvas>
+  <h2 class="mtitle"></h2>
+  <div class="rack" id="rack" tabindex="0" role="listbox" aria-label="八捲卡帶，上下滑動挑選"></div>
+  <div class="play">
+    <div class="deck" id="deck">
+      <img src="images/deck_front.webp" alt="卡帶機">
+      <div class="win" id="win"><i class="hub"></i><i class="hub"></i><b></b></div>
+      <output class="count" id="count">000</output>
+    </div>
+    <p class="now" id="nowPlaying" role="status"></p>
+    <div class="keys"><button class="pill" id="prev">上一捲</button><button class="pill" id="playBtn">播放</button><button class="pill" id="next">下一捲</button></div>
+  </div>
+</main>
+
+<main class="view page" id="likes" style="--bg:url(images/close.jpg)">
+  <article class="oval"></article>
+  <div class="play">
+    <canvas id="house" tabindex="0" role="button" aria-label="對溫室的玻璃丟番茄"></canvas>
+    <output id="said" class="sr"></output>
+    <button class="pill" id="reglaze">裝回玻璃</button>
+    <button class="tomato" id="tomato" aria-label="一直轉的番茄，一直點它會爆炸"></button>
+  </div>
+</main>
+
+<main class="view page" id="cat" style="--bg:url(images/night.jpg)">
+  <article class="oval"></article>
+  <div class="play">
+    <div class="kitty" id="kitty" role="button" tabindex="0" aria-label="摸摸公主"><img src="images/cat_open.webp" alt=""><img class="z" src="images/cat_sleep.webp" alt=""></div>
+    <div id="photos"></div>
+  </div>
+</main>
+
+<main class="view page" id="dislikes" style="--bg:url(images/twist.jpg)">
+  <article class="oval"></article>
+  <div class="play">
+    <div id="eyes"></div>
+    <div id="strips"></div>
+    <button class="pill" id="fish">全部撈回來</button>
+  </div>
+</main>
+
+<button class="pill back" id="back">回到草地</button>
+<canvas id="air" aria-hidden="true"></canvas>
+<div id="splat" aria-hidden="true"></div>
+<div id="veil" aria-hidden="true"></div>
+
+<script src="content.js"></script>
+<script src="places.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
