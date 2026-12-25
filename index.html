@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>温室</title>
-<meta name="claude:search" content="A foggy, dreamlike personal introduction website in Traditional Chinese. Visitors find a glowing orb in a narrow misty alley with rusted pipes and hanging bleached hair, enter a night marsh of white flowers, then drag five retro low-poly objects (a tooth with braces, a cassette player, a spinning tomato, a tabby cat, an eye in a water drop) into blank glowing silhouettes to open interactive pages. Dreamcore, weirdcore, film grain, PS1 style.">
+<meta name="claude:search" content="A dark, damp, uncanny personal introduction website in Traditional Chinese with the look of early 2000s digital photos: small, compressed and softly grainy. Visitors find a pale orb and question marks in a wet alley, enter a night marsh, then drag five low-poly objects (a braid of hair, a drooping trumpet flower, a tomato, a tabby cat, an eye in a water drop) into blank glowing silhouettes to open interactive pages. Weirdcore, Y2K, PS1 style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Noto+Sans+TC:wght@300&family=Noto+Serif+TC:wght@400;600;900&display=swap">
@@ -12,16 +12,15 @@
 </head>
 <body>
 
-<!-- 1. 入口：濃霧裡的窄巷 -->
+<!-- 1. 入口：濃霧裡的窄巷，只有問號，沒有字 -->
 <main class="view on" id="hall">
   <div class="stage" id="hallStage">
     <img class="bg" src="images/gate.jpg" alt="">
     <div class="fog"></div>
-    <button class="portal" id="portal" aria-labelledby="enterText"><span class="flare"></span><span class="orb"></span></button>
+    <button class="portal" id="portal" aria-label="走進光裡"><span class="orb"></span></button>
     <svg class="mark" viewBox="0 0 1200 700" aria-hidden="true"><rect x="505" y="196" width="190" height="308"/><path id="leash"/></svg>
-    <button class="zoom" id="zoom" aria-labelledby="enterText"><span class="near"></span><span class="orb"></span><b>?</b><b>?</b><b>?</b></button>
+    <button class="zoom" id="zoom" aria-label="走進光裡"><span class="near"></span><span class="orb"></span><span class="someone"></span><b>?</b><b>?</b><b>?</b></button>
   </div>
-  <p class="wordart" id="enterText" data-c="enterHint"></p>
 </main>
 
 <!-- 2. 草地：五個空的輪廓＋右邊物品欄 -->
@@ -29,7 +28,7 @@
   <div class="stage" id="meadowStage"><img class="bg" src="images/meadow.jpg" alt=""><div class="fog"></div></div>
   <header class="logo"><h1 data-c="name"></h1><p data-c="subtitle"></p></header>
   <div id="slots"></div>
-  <p class="hint" id="hint" role="status"></p>
+  <p class="sr" id="hint" role="status"></p>
   <aside class="chrome" id="bag" aria-label="物品欄"><div class="glass" id="bagIn"></div></aside>
 </main>
 
@@ -39,7 +38,7 @@
   <div class="play">
     <div class="smile" id="smile"><img src="images/smile.webp" alt="戴著牙套的一排牙齒"></div>
     <button class="pill" id="recolor">全部換顏色</button>
-    <img class="stick" src="images/tooth.webp" alt="" style="--x:-15%;--y:58%;--w:34%">
+    <img class="stick" src="images/braid.webp" alt="" style="--x:-6%;--y:50%;--w:16%;--r:12deg">
     <img class="stick" src="images/flower.webp" alt="" style="--x:64%;--y:62%;--w:36%">
     <img class="stick" src="images/glass.webp" alt="" style="--x:91%;--y:3%;--w:8%">
     <img class="stick" src="images/glass.webp" alt="" style="--x:40%;--y:66%;--w:10%">
