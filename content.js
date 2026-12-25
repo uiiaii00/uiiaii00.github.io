@@ -1,6 +1,6 @@
 // ✏️ 網站上的文字都在這裡，改引號裡面的字就好（引號和逗號要留著）
 const CONTENT = {
-  name: "温室",
+  name: "温某",
   subtitle: "half asleep",                       // 標題下面的英文手寫字，不要的話改成 ""
   meadowHint: "把右邊的東西，拖回它空掉的輪廓裡",
 
